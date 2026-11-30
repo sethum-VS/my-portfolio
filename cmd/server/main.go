@@ -60,25 +60,8 @@ func pageCacheMiddleware(next http.Handler) http.Handler {
 	})
 }
 
-func main() {
-	// Load environment variables from .env file
-	if err := godotenv.Load(); err != nil {
-		log.Printf("Warning: .env file not found or could not be loaded: %v", err)
-	}
-
-	// Load centralized configuration
-	config.Load()
-
-	// Initialize Supabase & PostgreSQL
-	if err := services.InitSupabase(context.Background()); err != nil {
-		log.Fatalf("Failed to initialize Supabase: %v", err)
-	}
-
-	// Inject PostgreSQL pool into the models package
-	models.InitDB(services.DBPool)
-
-	services.InitEmail()
-
+// buildHandler constructs the application's HTTP router and middleware stack.
+func buildHandler() http.Handler {
 	// S-08: Rate limiter for expensive AI endpoint (10 requests per minute per IP)
 	aiRateLimiter := middleware.NewRateLimiter(10, 1*time.Minute)
 
@@ -99,7 +82,7 @@ func main() {
 	mux.Handle("GET /projects/{id}", pageCacheMiddleware(http.HandlerFunc(handlers.ProductHandler)))
 	// Unlisted direct-link FYP presentation deck (not linked in public navigation or projects)
 	mux.HandleFunc("GET /projects/fyp/triadmem", handlers.TriadMemDeckHandler)
-	mux.HandleFunc("GET /projects/fyp/triadmem/", handlers.TriadMemDeckHandler)
+	mux.HandleFunc("GET /projects/fyp/triadmem/{$}", handlers.TriadMemDeckHandler)
 	mux.Handle("GET /contact", pageCacheMiddleware(http.HandlerFunc(handlers.ContactHandler)))
 	mux.HandleFunc("GET /modal/resume", handlers.ResumeModalHandler)
 	mux.Handle("POST /api/resume/request", resumeRateLimiter.Middleware(http.HandlerFunc(handlers.ResumeRequestHandler)))
@@ -124,10 +107,30 @@ func main() {
 
 	// S-05: Apply CSRF protection to all admin mutation routes
 	csrfProtectedMux := middleware.CSRFMiddleware(mux)
-	secureMux := securityHeadersMiddleware(csrfProtectedMux)
+	return securityHeadersMiddleware(csrfProtectedMux)
+}
+
+func main() {
+	// Load environment variables from .env file
+	if err := godotenv.Load(); err != nil {
+		log.Printf("Warning: .env file not found or could not be loaded: %v", err)
+	}
+
+	// Load centralized configuration
+	config.Load()
+
+	// Initialize Supabase & PostgreSQL
+	if err := services.InitSupabase(context.Background()); err != nil {
+		log.Fatalf("Failed to initialize Supabase: %v", err)
+	}
+
+	// Inject PostgreSQL pool into the models package
+	models.InitDB(services.DBPool)
+
+	services.InitEmail()
 
 	port := config.AppConfig.Port
 	addr := ":" + port
 	log.Printf("→ Server listening on http://localhost%s", addr)
-	log.Fatal(http.ListenAndServe(addr, secureMux))
+	log.Fatal(http.ListenAndServe(addr, buildHandler()))
 }

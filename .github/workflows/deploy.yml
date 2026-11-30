@@ -54,16 +54,16 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       # Generate tags:
+      #   ghcr.io/sethum-vs/my-portfolio:<git-sha>  (highest priority -> outputs.version)
       #   ghcr.io/sethum-vs/my-portfolio:latest
-      #   ghcr.io/sethum-vs/my-portfolio:<git-sha>
       - name: Generate image metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.IMAGE_NAME }}
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
-            type=sha,prefix=,format=short
+            type=sha,prefix=,format=short,priority=200
+            type=raw,value=latest,enable={{is_default_branch}},priority=100
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -113,21 +113,48 @@ jobs:
             --username "${{ github.actor }}" \
             --password "${{ secrets.GHCR_PAT }}"
 
-      # Update ONLY the image tag and ensure min-replicas is 1 (never scale to zero).
-      # Azure Container Apps resolves secretrefs at runtime from its own secret store.
+      # Update the image to the immutable commit SHA tag and force a fresh
+      # revision per workflow run so Azure Container Apps never treats an
+      # update as a no-op. Azure resolves secretrefs from its secret store.
       - name: Update Container App image
         run: |
           az containerapp update \
             --name "${{ env.AZURE_CONTAINER_APP }}" \
             --resource-group "${{ env.AZURE_RESOURCE_GROUP }}" \
             --image "${{ env.IMAGE_NAME }}:${{ needs.build-and-push.outputs.image-tag }}" \
+            --revision-suffix "r${{ github.run_number }}-${{ github.run_attempt }}" \
             --min-replicas 1
 
-      - name: Get deployed app URL
+      - name: Verify deployed revision and get app URL
         run: |
-          FQDN=$(az containerapp show \
-            --name "${{ env.AZURE_CONTAINER_APP }}" \
-            --resource-group "${{ env.AZURE_RESOURCE_GROUP }}" \
-            --query "properties.configuration.ingress.fqdn" -o tsv)
-          echo "🚀 Deployed to: https://${FQDN}"
+          EXPECTED_IMAGE="${{ env.IMAGE_NAME }}:${{ needs.build-and-push.outputs.image-tag }}"
+          FQDN=""
+          DEPLOYED_IMAGE=""
+          LATEST_REV=""
+          READY_REV=""
+          for attempt in $(seq 1 12); do
+            APP_INFO=$(az containerapp show \
+              --name "${{ env.AZURE_CONTAINER_APP }}" \
+              --resource-group "${{ env.AZURE_RESOURCE_GROUP }}" \
+              --query "{fqdn:properties.configuration.ingress.fqdn,image:properties.template.containers[0].image,latest:properties.latestRevisionName,ready:properties.latestReadyRevisionName}" \
+              -o json)
+            FQDN=$(jq -r '.fqdn // ""' <<<"$APP_INFO")
+            DEPLOYED_IMAGE=$(jq -r '.image // ""' <<<"$APP_INFO")
+            LATEST_REV=$(jq -r '.latest // ""' <<<"$APP_INFO")
+            READY_REV=$(jq -r '.ready // ""' <<<"$APP_INFO")
+            if [[ "${DEPLOYED_IMAGE}" == "${EXPECTED_IMAGE}" && -n "${LATEST_REV}" && "${LATEST_REV}" == "${READY_REV}" ]]; then
+              break
+            fi
+            echo "Waiting for revision ${LATEST_REV} to become ready (ready: ${READY_REV}, image: ${DEPLOYED_IMAGE})..."
+            sleep 5
+          done
+          if [[ "${DEPLOYED_IMAGE}" != "${EXPECTED_IMAGE}" ]]; then
+            echo "ERROR: Expected image ${EXPECTED_IMAGE}, got ${DEPLOYED_IMAGE}" >&2
+            exit 1
+          fi
+          if [[ -z "${LATEST_REV}" || "${LATEST_REV}" != "${READY_REV}" ]]; then
+            echo "ERROR: Revision ${LATEST_REV} did not become ready (ready: ${READY_REV})" >&2
+            exit 1
+          fi
+          echo "🚀 Deployed ${DEPLOYED_IMAGE} (${READY_REV}) to: https://${FQDN}"
           echo "FQDN=https://${FQDN}" >> "$GITHUB_STEP_SUMMARY"
