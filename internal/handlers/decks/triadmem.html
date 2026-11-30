@@ -731,13 +731,26 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   <span class="slide-num-label">06 / 08</span>
 </section>
 
-<section class="slide profile-slide" id="slide-7" data-notes="[0:30 - 1:30 | Target: 1m 00s] Imagine an enterprise agent supporting a software team. A developer asks: &#x27;Did the security audit finish before or after the server migration?&#x27; Flat vector stores match fragments by word similarity and scramble chronology. Monolithic temporal graphs preserve order, but E-mem takes 11.25 seconds end-to-end per query — whereas TriadMem targets ~2.2 to 2.7 seconds end-to-end (~743 ms measured retrieval plus ~1.5 to 2.0 s local LLM decode), roughly 4 to 5 times faster end-to-end. Meanwhile, Mem0 empirically expands to 14,000 tokens per conversation, motivating our bounded &lt;=2,048-token target synthesis budget to be validated in Phase 3. Early vector-graph fusion in HybridRAG drops context precision from 0.96 to 0.79, and Zep loses 9.06% on gpt-4o-mini to 17.7% on gpt-4o on single-session-assistant questions because its graph omits assistant turns — a gap TriadMem directly fixes." aria-label="problem" data-export-role="voltage_split">
+<section class="slide profile-slide" id="slide-7" data-notes="[5:00 - 5:45 | Target: 45s] On our 154-query LoCoMo 2-conversation dev split on a single 15 GB Colab T4, the Phase 2B PoC achieved 83.12% routing accuracy (84.38% temporal, 84.04% semantic, 78.57% multi-hop) with a Brier score of 0.2651 and ~743 ms warm retrieval P95. Fixing the naive c = 0.85 cutoff with our two-stage gate (c_AB = 0.60) recovered temporal routing from 0.0% to 84.38%. Compared against published baselines on the right: E-mem takes 11,250 ms end-to-end versus TriadMem&#x27;s ~2.2–2.7 s estimated E2E (~743 ms retrieval + local decode), Mem0 expands to 14,000 tokens versus our &lt;=2,048-token Phase 3 synthesis cap, HybridRAG drops to 0.79 precision under early fusion, and Zep loses 9.06% to 17.7% on assistant QA." aria-label="problem" data-export-role="voltage_split">
   <div class="voltage-split profile-content preset-creative-voltage-content">
     <div class="voltage-blue-panel halftone">
-      <span class="pill">06 · Problem Evidence &amp; Benchmarks</span>
-      <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(28px,3.5vw,44px);">Monolithic Memory <span class="neon">Breaks Speed</span> or Chronology</h2>
-      <div class="example-quote reveal"><strong>Running Example:</strong> "Did the security audit finish before or after the server migration?"</div>
-      <p class="voltage-body reveal" style="color:rgba(255,255,255,0.92);">Flat vectors match keywords but scramble order. Unified temporal graphs preserve order at multi-second latency and token bloat.</p>
+      <span class="pill">06 · PoC Results &amp; Benchmarks</span>
+      <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(26px,3.2vw,42px);">Measured PoC <span class="neon">Results</span> on One T4</h2>
+      <div class="route-key reveal">
+        <div class="route-item">
+          <span class="route-tag">Routing Acc. · 83.12% (154 Dev Queries)</span>
+          <span class="route-desc">Temporal 84.38% · Semantic 84.04% · Multi-Hop 78.57%</span>
+        </div>
+        <div class="route-item">
+          <span class="route-tag">Warm Retrieval P95 · ~743 ms (&lt;800 ms)</span>
+          <span class="route-desc">Mean ~710 ms · Brier 0.2651 [0, 2] (random = 0.67)</span>
+        </div>
+        <div class="route-item">
+          <span class="route-tag">Two-Stage Gate Fix · c_AB = 0.60</span>
+          <span class="route-desc">Recovered temporal routing 0.0% → 84.38% (vs. c = 0.85)</span>
+        </div>
+      </div>
+      <div class="terminal-block reveal">15 GB Colab T4 · Phase 3 unseen E2E in progress</div>
       <div class="big-mark" aria-hidden="true">07</div>
     </div>
     <div class="voltage-dark-panel">
