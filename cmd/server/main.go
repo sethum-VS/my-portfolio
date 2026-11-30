@@ -24,8 +24,14 @@ func securityHeadersMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
-		w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com https://www.google.com https://apis.google.com https://challenges.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://lh3.googleusercontent.com https://github.com https://raw.githubusercontent.com; connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://*.googleapis.com https://www.gstatic.com https://www.google.com https://*.supabase.co https://challenges.cloudflare.com; frame-src https://*.supabase.co https://apis.google.com https://www.google.com https://challenges.cloudflare.com; worker-src 'self' blob:;")
-		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		if r.URL.Path == "/projects/fyp/triadmem" || r.URL.Path == "/projects/fyp/triadmem/" {
+			// Self-contained unlisted presentation deck (allows embedded data: woff2 fonts)
+			w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self';")
+			w.Header().Set("Referrer-Policy", "no-referrer")
+		} else {
+			w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com https://www.google.com https://apis.google.com https://challenges.cloudflare.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://lh3.googleusercontent.com https://github.com https://raw.githubusercontent.com; connect-src 'self' https://cdn.jsdelivr.net https://unpkg.com https://*.googleapis.com https://www.gstatic.com https://www.google.com https://*.supabase.co https://challenges.cloudflare.com; frame-src https://*.supabase.co https://apis.google.com https://www.google.com https://challenges.cloudflare.com; worker-src 'self' blob:;")
+			w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		}
 		w.Header().Set("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
 
 		next.ServeHTTP(w, r)
@@ -91,6 +97,9 @@ func main() {
 	mux.Handle("GET /about", pageCacheMiddleware(http.HandlerFunc(handlers.AboutHandler)))
 	mux.Handle("GET /projects", pageCacheMiddleware(http.HandlerFunc(handlers.ProjectsHandler)))
 	mux.Handle("GET /projects/{id}", pageCacheMiddleware(http.HandlerFunc(handlers.ProductHandler)))
+	// Unlisted direct-link FYP presentation deck (not linked in public navigation or projects)
+	mux.HandleFunc("GET /projects/fyp/triadmem", handlers.TriadMemDeckHandler)
+	mux.HandleFunc("GET /projects/fyp/triadmem/", handlers.TriadMemDeckHandler)
 	mux.Handle("GET /contact", pageCacheMiddleware(http.HandlerFunc(handlers.ContactHandler)))
 	mux.HandleFunc("GET /modal/resume", handlers.ResumeModalHandler)
 	mux.Handle("POST /api/resume/request", resumeRateLimiter.Middleware(http.HandlerFunc(handlers.ResumeRequestHandler)))
