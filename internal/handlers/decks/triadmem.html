@@ -469,7 +469,7 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   </div>
 </div>
 
-<section class="slide profile-slide cv-blue-bg halftone" id="slide-1" data-notes="[0:00 - 0:30 | Target: 30s] Good morning everyone. I am Sethum Methsanda Kandamulla, supervised by Mr. Sarith Wijesundera, presenting TriadMem — my BSc Computer Science Final Year Project on optimizing memory architectures for multi-agent AI systems. Today I will show how TriadMem resolves the speed-versus-chronology trade-off in long-term LLM memory, backed by a Post-PPRS Phase 2B Colab Tesla T4 proof of concept hitting 83.12% routing accuracy and ~743 ms Tier 1 warm P95 latency." aria-label="cover" data-export-role="voltage_hero">
+<section class="slide profile-slide cv-blue-bg halftone" id="slide-1" data-notes="[0:00 - 0:30 | Target: 30s] Good morning everyone. I am Sethum Methsanda Kandamulla, supervised by Mr. Sarith Wijesundera, presenting TriadMem — my BSc Computer Science Final Year Project on optimizing memory architectures for multi-agent AI systems. Today I will show how decoupling temporal and semantic memory resolves the speed-versus-chronology trade-off in long-horizon LLM assistants, all running locally on a single 15 GB Colab Tesla T4 GPU." aria-label="cover" data-export-role="voltage_hero">
   <canvas id="triad-cover-canvas" width="1440" height="900" aria-hidden="true"></canvas>
   <div class="deco-num" aria-hidden="true">∞</div>
   <div class="slide-content profile-content preset-creative-voltage-content">
@@ -477,14 +477,14 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
     <div class="cover-accent reveal">Multi-Agent Memory Architecture</div>
     <p class="cover-sub reveal">Optimizing Memory Architectures and Context Management in Multi-Agent AI Systems · BSc (Hons) Computer Science · Sethum Methsanda Kandamulla (w2052270 / 20221947) · Supervisor: Mr. Sarith Wijesundera</p>
     <div class="badges reveal">
-      <span class="pill">83.12% Phase 2B PoC Routing</span>
-      <span class="pill outline">~743 ms Tier 1 P95 (&lt;800 ms)</span>
-      <span class="pill outline">Single-Copy Provenance (No Bloat)</span>
+      <span class="pill">Decoupled Temporal + Semantic Memory</span>
+      <span class="pill outline">Zero Raw Text Duplication</span>
+      <span class="pill outline">Local 15 GB T4 Prototype</span>
     </div>
   </div>
   <span class="slide-num-label">01 / 08</span>
 </section>
-<section class="slide profile-slide" id="slide-2" data-notes="[0:30 - 1:30 | Target: 1m 00s] Imagine an enterprise agent supporting a software team. A developer asks: &#x27;Did the security audit finish before or after the server migration?&#x27; Flat vector stores match fragments by word similarity and scramble chronology. Monolithic temporal graphs preserve order, but E-mem takes 11.25 seconds per query — roughly 15 times slower than our Tier 1 router — and Mem0 bloats unified graphs to 14,000 tokens per conversation. Early vector-graph fusion in HybridRAG drops context precision from 0.96 to 0.79, while Zep loses 9.06% to 17.7% accuracy on lightweight models. Larger context windows do not fix retrieval bottlenecks; we must decouple memory at the router." aria-label="problem" data-export-role="voltage_split">
+<section class="slide profile-slide" id="slide-2" data-notes="[0:30 - 1:30 | Target: 1m 00s] Imagine an enterprise agent supporting a software team. A developer asks: &#x27;Did the security audit finish before or after the server migration?&#x27; Flat vector stores match fragments by word similarity and scramble chronology. Monolithic temporal graphs preserve order, but E-mem takes 11.25 seconds end-to-end per query — whereas TriadMem targets ~2.2 to 2.7 seconds end-to-end (~743 ms measured retrieval plus ~1.5 to 2.0 s local LLM decode), roughly 4 to 5 times faster end-to-end. Meanwhile, Mem0 empirically expands to 14,000 tokens per conversation, motivating our bounded &lt;=2,048-token target synthesis budget to be validated in Phase 3. Early vector-graph fusion in HybridRAG drops context precision from 0.96 to 0.79, and Zep loses 9.06% on gpt-4o-mini to 17.7% on gpt-4o on single-session-assistant questions because its graph omits assistant turns — a gap TriadMem directly fixes." aria-label="problem" data-export-role="voltage_split">
   <div class="voltage-split profile-content preset-creative-voltage-content">
     <div class="voltage-blue-panel halftone">
       <span class="pill">01 · Problem Evidence</span>
@@ -495,57 +495,58 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
     </div>
     <div class="voltage-dark-panel">
       <div class="voltage-halftone"></div>
-      <div class="chart-box reveal"><svg viewBox="0 0 680 236" role="img" aria-label="Latency and token footprint comparison bars" xmlns="http://www.w3.org/2000/svg">
-  <text x="0" y="16" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">QUERY LATENCY · 15× FASTER THAN MONOLITHIC EPISODIC RECONSTRUCTION</text>
-  <text x="0" y="40" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">E-mem (Wang et al., 2026)</text>
+      <div class="chart-box reveal"><svg viewBox="0 0 680 246" role="img" aria-label="End-to-end latency and target token budget comparison bars" xmlns="http://www.w3.org/2000/svg">
+  <text x="0" y="16" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">END-TO-END LATENCY · APPLES-TO-APPLES WITH LOCAL LLM DECODE</text>
+  <text x="0" y="40" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">E-mem (Wang et al., 2026) — End-to-End</text>
   <rect x="0" y="48" width="540" height="22" rx="4" fill="#ff5c77"/>
   <text x="550" y="64" fill="#ff5c77" font-family="'Space Mono', monospace" font-size="13" font-weight="700">11,250 ms</text>
 
-  <text x="0" y="92" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">TriadMem Tier 1 PoC (excl. LLM decode)</text>
+  <text x="0" y="92" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">TriadMem Est. E2E (~743 ms retrieval + ~1.5–2.0 s local decode)</text>
   <rect x="0" y="100" width="36" height="22" rx="4" fill="#d4ff00"/>
-  <text x="46" y="116" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="13" font-weight="700">~743 ms P95</text>
-  <rect x="160" y="101" width="94" height="20" rx="4" fill="rgba(212,255,0,0.16)" stroke="#d4ff00" stroke-width="1"/>
-  <text x="207" y="115" text-anchor="middle" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">15× FASTER</text>
+  <rect x="38" y="100" width="90" height="22" rx="4" fill="rgba(212,255,0,0.34)" stroke="#d4ff00" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="138" y="116" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="13" font-weight="700">~2.2–2.7 s</text>
+  <rect x="234" y="101" width="118" height="20" rx="4" fill="rgba(212,255,0,0.16)" stroke="#d4ff00" stroke-width="1"/>
+  <text x="293" y="115" text-anchor="middle" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">~4–5× FASTER E2E</text>
 
-  <text x="0" y="152" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">CONTEXT TOKEN FOOTPRINT · ~7× TIGHTER MEMORY WINDOW</text>
-  <text x="0" y="175" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Mem0 Unified Graph (Chhikara et al., 2025)</text>
-  <rect x="0" y="183" width="540" height="20" rx="4" fill="#ff5c77" opacity="0.88"/>
-  <text x="550" y="198" fill="#ff5c77" font-family="'Space Mono', monospace" font-size="13" font-weight="700">14,000 tok</text>
+  <text x="0" y="156" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">CONTEXT TOKEN FOOTPRINT · TARGET BUDGET (PHASE 3 VALIDATION)</text>
+  <text x="0" y="179" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Mem0 Unified Graph (Chhikara et al., 2025) — Empirical</text>
+  <rect x="0" y="187" width="540" height="20" rx="4" fill="#ff5c77" opacity="0.88"/>
+  <text x="550" y="202" fill="#ff5c77" font-family="'Space Mono', monospace" font-size="13" font-weight="700">14,000 tok</text>
 
-  <text x="0" y="223" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">TriadMem Bounded Synthesis Cap</text>
-  <rect x="242" y="209" width="79" height="19" rx="4" fill="#d4ff00"/>
-  <text x="331" y="223" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="12.5" font-weight="700">≤ 2,048 tok</text>
+  <text x="0" y="229" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">TriadMem Target Synthesis Cap (Phase 3 test)</text>
+  <rect x="290" y="215" width="79" height="19" rx="4" fill="#d4ff00"/>
+  <text x="379" y="229" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="12.5" font-weight="700">≤ 2,048 tok</text>
 </svg></div>
       <div class="cv-grid-2 reveal" style="position:relative;z-index:2;">
         <div class="how-card">
           <div class="voltage-mono">HybridRAG · Sarmah et al. (2024)</div>
           <h3 class="card-title">0.79 precision under early fusion</h3>
-          <p class="card-copy">Concatenating vectors and graph triples drops precision from 0.96 to 0.79.</p>
+          <p class="card-copy">Concatenating vectors and graph triples drops context precision from 0.96 to 0.79.</p>
         </div>
         <div class="how-card">
           <div class="voltage-mono">Zep · Rasmussen et al. (2025)</div>
-          <h3 class="card-title">−9.06% to −17.7% on light models</h3>
-          <p class="card-copy">Monolithic graph extraction degrades sharply when base LLM capacity shrinks.</p>
+          <h3 class="card-title">−9.06% to −17.7% on assistant QA</h3>
+          <p class="card-copy">Drops on gpt-4o-mini (−9.06%) &amp; gpt-4o (−17.7%) because Zep omits assistant turns from its graph.</p>
         </div>
       </div>
     </div>
   </div>
   <span class="slide-num-label">02 / 08</span>
 </section>
-<section class="slide profile-slide halftone" id="slide-3" data-notes="[1:30 - 2:30 | Target: 1m 00s] Reviewing 32 screened studies (27 core /LR architecture papers, 2020–2026) surfaced two unresolved gaps. First, monolithic temporal graphs like GraphRAG, Zep, MAGMA, and SEEM incur multi-second delays and permanent corruption when an extraction LLM hallucinates an edge. Second, multi-agent routers like E-mem, HM-RAG, and MIRIX split work across agents but lack isolated vector and graph backends. TriadMem stores raw dialogue once in SQLite D1 (keeping both user and assistant turns) and links Neo4j D2 and FAISS D3 strictly by lightweight pointers — targeting at least 75% overall and 80% temporal routing accuracy, under 800 ms Tier 1 warm P95 excluding LLM decoding, and zero text duplication." aria-label="discovery" data-export-role="voltage_cards">
+<section class="slide profile-slide halftone" id="slide-3" data-notes="[1:30 - 2:30 | Target: 1m 00s] Reviewing 32 screened studies (27 core SLR papers, 2020–2026) surfaced two unresolved gaps. First, monolithic temporal graphs like GraphRAG, Zep, MAGMA, and SEEM couple graph and text — incurring multi-second delays and destructive overwrites when an extraction LLM hallucinates an edge. Second, multi-agent routers like E-mem, HM-RAG, and MIRIX split work across agents but lack isolated vector and graph backends. TriadMem stores raw dialogue once in SQLite D1 (keeping both user and assistant turns to fix Zep&#x27;s omission flaw) and links Neo4j D2 and FAISS D3 strictly by lightweight pointers. Crucially, because D2 uses append-only StateTransitions and never overwrites raw dialogue in D1, extraction noise never corrupts ground truth. PRD acceptance targets: &gt;=75% overall and &gt;=80% temporal routing, &lt;800 ms Tier 1 retrieval P95 (excl. LLM decode), and zero D1–D3 raw text duplication." aria-label="discovery" data-export-role="voltage_cards">
   <div class="voltage-diamond" aria-hidden="true"></div>
   <div class="slide-content profile-content preset-creative-voltage-content">
-    <span class="pill reveal">02 · Research Gap &amp; Aim · 32 Screened / 27 Core /LR Studies (2020–2026)</span>
+    <span class="pill reveal">02 · Research Gap &amp; Aim · 32 Screened / 27 Core SLR Studies (2020–2026)</span>
     <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(26px,3.4vw,44px);">Two Unresolved Gaps Define <span class="neon">TriadMem's Aim</span></h2>
     <div class="cv-grid-2 reveal">
       <div class="step-card">
         <div class="voltage-mono">Gap 1 · Monolithic Graphs</div>
-        <h3 class="card-title">Slow &amp; Brittle Extraction</h3>
-        <p class="card-copy">GraphRAG, Zep, MAGMA, and SEEM incur multi-second delays; one hallucinated edge permanently corrupts the graph.</p>
+        <h3 class="card-title">Slow &amp; Destructive Updates</h3>
+        <p class="card-copy">GraphRAG, Zep, MAGMA, and SEEM couple graph and text — causing multi-second latency and destructive overwrites.</p>
       </div>
       <div class="step-card">
         <div class="voltage-mono">Gap 2 · Multi-Agent Routers</div>
-        <h3 class="card-title">No Isolated Backends</h3>
+        <h3 class="card-title">Shared Unisolated Stores</h3>
         <p class="card-copy">E-mem, HM-RAG, and MIRIX split tasks across agents but share flawed text stores, causing cue overload and 11.25 s delays.</p>
       </div>
     </div>
@@ -584,20 +585,20 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   <text x="408" y="136" fill="rgba(255,255,255,0.85)" font-family="-apple-system, sans-serif" font-size="12">Hydrates ≤2,048-tok synthesis window</text>
 </svg></div>
       <div class="step-card hot" style="justify-content:center;">
-        <div class="voltage-mono">PRD Acceptance Criteria</div>
+        <div class="voltage-mono">Core Design Thesis</div>
         <h3 class="card-title">Decouple Before Touching Any DB</h3>
-        <p class="card-copy"><strong>≥75%</strong> overall &amp; <strong>≥80%</strong> temporal routing · <strong>&lt;800 ms</strong> Tier 1 warm P95 (excl. LLM decode) · <strong>Zero</strong> D1–D3 raw text duplication.</p>
+        <p class="card-copy"><strong>≥75%</strong> overall &amp; <strong>≥80%</strong> temporal routing · <strong>&lt;800 ms</strong> retrieval P95 (excl. LLM decode) · <strong>Zero</strong> raw text duplication.</p>
       </div>
     </div>
   </div>
   <span class="slide-num-label">03 / 08</span>
 </section>
-<section class="slide profile-slide" id="slide-4" data-notes="[2:30 - 3:45 | Target: 1m 15s] Here is TriadMem&#x27;s architecture — and I can click to expand it full screen. Trace our running example through the router: Base Labs&#x27; pre-trained elephant-1 (9B, Qwen3.5 backbone with a 33-to-32 GGUF header patch) reads a compact, domain-agnostic prompt in a single two-block non-causal pass and extracts A, B, and C probabilities directly from the final-token logits — zero text generation. After a scope-before-routing conv_id check and temporal cold-start guard, timeline queries like &#x27;Did the audit happen before the migration?&#x27; route to Neo4j D2 via predefined 1-to-2 hop Cypher; factual queries like &#x27;Audit report details?&#x27; go straight to FAISS plus SQLite FTS5 weighted RRF; and multi-hop or sub-0.60 queries fan out in parallel via LangGraph and hydrate verbatim turns from D1 inside 2,048 tokens — with zero online LLM calls in Tier 1." aria-label="architecture" data-export-role="voltage_split">
+<section class="slide profile-slide" id="slide-4" data-notes="[2:30 - 3:45 | Target: 1m 15s] Here is TriadMem&#x27;s architecture — click to expand full screen. Instead of generating routing text, Base Labs&#x27; elephant-1 (9B, Qwen3.5 backbone with a 33-to-32 GGUF header patch in llama.cpp) runs a single prefill pass and extracts A, B, and C probabilities directly from the final-token logits — zero autoregressive token generation. After session-scoped conv_id isolation and a temporal cold-start guard (which falls back to FAISS when D2 has zero edges), timeline queries route to Neo4j D2 via predefined 1-to-2 hop Cypher; factual queries go to FAISS + SQLite FTS5 hybrid RRF (70% dense vectors, 15% BM25 lexical, 15% offline scene centroids); and multi-hop or low-confidence (&lt;0.60) queries fan out in parallel via LangGraph and hydrate verbatim turns from SQLite D1 within 2,048 tokens." aria-label="architecture" data-export-role="voltage_split">
   <div class="voltage-split wide-right profile-content preset-creative-voltage-content">
     <div class="voltage-blue-panel halftone">
       <span class="pill">03 · Architecture (Click to Expand)</span>
-      <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(23px,2.7vw,36px);">Two-Block 9B Routing <span class="neon">Decouples Four Stores</span></h2>
-      <p class="voltage-body reveal" style="color:rgba(255,255,255,0.94);"><strong>elephant-1 (9B, 33→32 GGUF patch)</strong> reads A/B/C final-token logits in one non-causal pass — <strong>zero text generation</strong> and <strong>zero online LLM calls</strong> in Tier 1.</p>
+      <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(23px,2.7vw,36px);">Single-Prefill Routing <span class="neon">Decouples Four Stores</span></h2>
+      <p class="voltage-body reveal" style="color:rgba(255,255,255,0.94);"><strong>elephant-1 (9B)</strong> classifies intent in one forward prefill pass via A/B/C logits — <strong>zero autoregressive token generation</strong>.</p>
       <div class="route-key reveal">
         <div class="route-item">
           <span class="route-tag">Opt A · Neo4j D2 (c_AB ≥ 0.60)</span>
@@ -605,14 +606,14 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
         </div>
         <div class="route-item">
           <span class="route-tag">Opt B · FAISS + FTS5 (c_AB ≥ 0.60)</span>
-          <span class="route-desc">"Audit report details?" → 70/15/15 weighted RRF</span>
+          <span class="route-desc">"Audit report details?" → RRF (70% dense · 15% BM25 · 15% scene)</span>
         </div>
         <div class="route-item">
           <span class="route-tag">Opt C / &lt;0.60 · Parallel Late Fusion</span>
           <span class="route-desc">"What changed after?" → Both + D1 hydration (≤2,048 tok)</span>
         </div>
       </div>
-      <div class="terminal-block reveal">Scope-Before-Routing · Cold-Start → D3</div>
+      <div class="terminal-block reveal">Session-scoped · Cold-start falls back to FAISS</div>
       <div class="big-mark" aria-hidden="true">04</div>
     </div>
     <div class="voltage-dark-panel">
@@ -621,62 +622,98 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   </div>
   <span class="slide-num-label">04 / 08</span>
 </section>
-<section class="slide profile-slide halftone" id="slide-5" data-notes="[3:45 - 4:45 | Target: 1m 00s] Every stack choice maps cleanly to FR-1 through NFR-3 and beats specific failure modes from the literature. For temporal history (FR-2), Neo4j executes predefined Cypher with t_ref-anchored ISO-8601 bounds and atomic append-only StateTransitions (&#x27;Previously X; now Y&#x27;), rejecting error-prone runtime LLM-Cypher and destructive overwrites. For semantic recall (FR-2/3), 384-d FAISS plus SQLite FTS5/BM25 (70/15/15 weighted RRF, top_k 5–8) with offline lambda=0.5 scene centroid propagation avoids early-fusion precision loss and heavy 4B/8B rerankers. For routing (FR-1), LangGraph plus llama.cpp running elephant-1 beats slow generative routers and uncalibrated BERT. For privacy and hardware (NFR-1–3), everything runs locally on 127.0.0.1:7687 inside an ephemeral 15 GB Colab T4 container — co-resident 3B GGUF for live demos (~9.2–12.1 GB VRAM) and sequential swapped Llama-3.1-8B-Instruct for fair batch evaluation, with memory_fallback_toggle and D4 JSONL logging Q6_K, c=0.60, and seed 42." aria-label="comparison" data-export-role="voltage_callout">
+<section class="slide profile-slide halftone" id="slide-5" data-notes="[3:45 - 4:45 | Target: 1m 00s] Let&#x27;s trace our running query end-to-end before reviewing the four stack trade-offs. Step 1: &#x27;Did the security audit finish before the server migration?&#x27; enters elephant-1; its single-prefill logits give conditional P(A|A,B) = 0.82 (&gt;=0.60), routing straight to Neo4j D2. Step 2: A predefined 1-hop Cypher query reads the append-only StateTransitions (audit Mar 4 BEFORE migration Mar 11) and returns turn pointers (conv_2, dia_14, dia_29). Step 3: SQLite D1 hydrates those exact verbatim user and assistant turns within 2,048 tokens — zero duplication. Step 4: The local generator produces a grounded answer with provenance. Below, each subsystem maps cleanly to FR-1 through NFR-3 and LESP privacy constraints: predefined Cypher + ISO-8601 append-only history (FR-2) beats runtime LLM-Cypher; 384-d FAISS + FTS5 + lambda=0.5 scene centroids (FR-2/3, top_k 5-8) + user &amp; assistant turns beats early fusion; LangGraph + llama.cpp single-prefill logits (FR-1) beats generative routers; and strictly local 127.0.0.1:7687 execution on a 15 GB Colab T4 (NFR-1–3, 3B live ~9.2–12.1 GB VRAM / sequential 8B Llama-3.1-8B-Instruct batch eval, memory_fallback_toggle, D4 JSONL telemetry) keeps zero data leaving the machine." aria-label="comparison" data-export-role="voltage_callout">
   <div class="slide-content profile-content preset-creative-voltage-content">
-    <span class="pill reveal">04 · Engineering Trade-offs &amp; Hardware Discipline</span>
-    <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(26px,3.3vw,42px);">Four Engineering Trade-offs <span class="neon">Lock In the Stack</span></h2>
-    <table class="tradeoff-table reveal">
+    <span class="pill reveal">04 · End-to-End Query Walkthrough &amp; Stack Trade-offs</span>
+    <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(24px,3vw,38px);">Tracing One Query &amp; <span class="neon">Locking In the Stack</span></h2>
+    <div class="chart-box reveal" style="padding:10px 14px;"><svg viewBox="0 0 1120 118" role="img" aria-label="End-to-end trace of security audit before server migration query" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="trace-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4ff00"/>
+    </marker>
+  </defs>
+  <text x="0" y="13" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">CONCRETE QUERY TRACE · "DID THE SECURITY AUDIT FINISH BEFORE THE SERVER MIGRATION?"</text>
+  <rect x="0" y="24" width="256" height="88" rx="7" fill="rgba(0,102,255,0.28)" stroke="#4da3ff" stroke-width="1.5"/>
+  <text x="12" y="44" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">1 · SINGLE-PREFILL ROUTER</text>
+  <text x="12" y="64" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="600">elephant-1 (9B) final logits</text>
+  <text x="12" y="83" fill="rgba(255,255,255,0.86)" font-family="'Space Mono', monospace" font-size="11">P(A | A,B) = 0.82 ≥ 0.60</text>
+  <text x="12" y="101" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">→ Route A: Neo4j D2</text>
+
+  <path d="M 258 68 L 282 68" stroke="#d4ff00" stroke-width="2" fill="none" marker-end="url(#trace-arr)"/>
+
+  <rect x="288" y="24" width="268" height="88" rx="7" fill="rgba(0,102,255,0.28)" stroke="#4da3ff" stroke-width="1.5"/>
+  <text x="300" y="44" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">2 · NEO4J D2 GRAPH HOP</text>
+  <text x="300" y="64" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="600">Predefined 1-hop Cypher</text>
+  <text x="300" y="83" fill="rgba(255,255,255,0.86)" font-family="'Space Mono', monospace" font-size="10.5">audit (Mar 4) -[BEFORE]-&gt; mig (Mar 11)</text>
+  <text x="300" y="101" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">→ Pointers: (conv_2, dia_14, 29)</text>
+
+  <path d="M 558 68 L 582 68" stroke="#d4ff00" stroke-width="2" fill="none" marker-end="url(#trace-arr)"/>
+
+  <rect x="588" y="24" width="248" height="88" rx="7" fill="rgba(0,102,255,0.28)" stroke="#4da3ff" stroke-width="1.5"/>
+  <text x="600" y="44" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">3 · SQLITE D1 HYDRATION</text>
+  <text x="600" y="64" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="600">Fetch verbatim turns once</text>
+  <text x="600" y="83" fill="rgba(255,255,255,0.86)" font-family="-apple-system, sans-serif" font-size="11.5">User + assistant turns (≤2,048 tok)</text>
+  <text x="600" y="101" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">→ Zero text duplication</text>
+
+  <path d="M 838 68 L 862 68" stroke="#d4ff00" stroke-width="2" fill="none" marker-end="url(#trace-arr)"/>
+
+  <rect x="868" y="24" width="252" height="88" rx="7" fill="rgba(212,255,0,0.12)" stroke="#d4ff00" stroke-width="2"/>
+  <text x="880" y="44" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700">4 · GROUNDED ANSWER</text>
+  <text x="880" y="65" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">"Yes — the audit finished Mar 4,</text>
+  <text x="880" y="83" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">7 days before the Mar 11 migration."</text>
+  <text x="880" y="101" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10" font-weight="700">Cites [dia_14, dia_29]</text>
+</svg></div>
+    <table class="tradeoff-table reveal" style="border-spacing:0 6px;">
       <thead>
         <tr>
           <th>Subsystem</th>
-          <th>Chosen Architecture (Why It Wins)</th>
-          <th>Rejected Alternatives</th>
+          <th>Chosen Design</th>
+          <th>Rejected Alternative</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Temporal History<br><span class="req-chip">FR-2 · D2 Neo4j</span></td>
-          <td><span class="chk">✓</span><strong>Predefined Cypher + Atomic Append-Only StateTransitions</strong> ("Previously X; now Y") with t_ref ISO-8601 bounds</td>
+          <td>Temporal Graph</td>
+          <td><span class="chk">✓</span><strong>Predefined Cypher + append-only StateTransitions</strong> (ISO-8601 bounds)</td>
           <td><span class="rej">✗</span>Runtime LLM-Cypher &amp; destructive overwrites</td>
         </tr>
         <tr>
-          <td>Semantic Recall<br><span class="req-chip">FR-2/3 · D1 + D3</span></td>
-          <td><span class="chk">✓</span><strong>FAISS (384-d) + SQLite FTS5/BM25 (70/15/15 RRF)</strong>, top_k ∈ [5, 8], λ=0.5 offline scene prop., user+assistant D1 turns</td>
+          <td>Semantic Recall</td>
+          <td><span class="chk">✓</span><strong>FAISS + BM25 + scene RRF (70/15/15)</strong> + user &amp; assistant D1 turns</td>
           <td><span class="rej">✗</span>Early fusion (0.79 prec.) &amp; 4B/8B rerankers</td>
         </tr>
         <tr>
-          <td>Intent Routing<br><span class="req-chip">FR-1 · Process 2.0</span></td>
-          <td><span class="chk">✓</span><strong>LangGraph + llama.cpp + elephant-1 (9B, Qwen3.5)</strong> — single-pass logits over compact domain-agnostic rubric</td>
+          <td>Intent Router</td>
+          <td><span class="chk">✓</span><strong>LangGraph + llama.cpp + elephant-1 (9B)</strong> single-prefill logits</td>
           <td><span class="rej">✗</span>Generative LLM routers &amp; uncalibrated BERT</td>
         </tr>
         <tr>
-          <td>Runtime &amp; Privacy<br><span class="req-chip">NFR-1–3 · LESP</span></td>
-          <td><span class="chk">✓</span><strong>Local 127.0.0.1:7687 on 15 GB Colab T4</strong> — 3B live / 8B swapped eval, memory_fallback_toggle, D4 JSONL telemetry</td>
-          <td><span class="rej">✗</span>External APIs / AuraDB &amp; heavy MLflow servers</td>
+          <td>Local T4 Runtime</td>
+          <td><span class="chk">✓</span><strong>Strictly local 127.0.0.1 on 15 GB T4</strong> (3B live / 8B swapped batch eval)</td>
+          <td><span class="rej">✗</span>External cloud APIs, AuraDB &amp; heavy MLflow</td>
         </tr>
       </tbody>
     </table>
   </div>
   <span class="slide-num-label">05 / 08</span>
 </section>
-<section class="slide profile-slide" id="slide-6" data-notes="[4:45 - 5:45 | Target: 1m 00s] Here is the five-stage project pipeline — clickable full screen. Methodologically, the study follows Saunders&#x27; research onion (positivist, deductive, experimental mixed methods), engineered for strict benchmark portability via BaseDatasetAdapter: bulk ingestion for LoCoMo (10 shared conversations) and streaming_windowed mode (ingest, evaluate, wipe_session) for 500-haystack LongMemEval_S with zero downstream code changes. Crucially, to eliminate the 12.1% to 20.0% cross-session entity leakage documented in EverMemOS, Phase 3 E2E evaluation uses conv_id-locked splits (2-conv Dev / 8-conv Eval or 5-fold conv_id-grouped CV, reporting both raw and MemR3-deduplicated counts across 1,540 locomo10.json pairs / 12.6k corpus), running 3 trials at seed 42 with Wilcoxon signed-rank significance tests." aria-label="workflow" data-export-role="voltage_split">
+<section class="slide profile-slide" id="slide-6" data-notes="[4:45 - 5:45 | Target: 1m 00s] Here is the five-stage project pipeline — click to expand full screen. Methodologically, the study follows Saunders&#x27; research onion (positivist, deductive, experimental mixed methods), engineered for strict benchmark portability via BaseDatasetAdapter: bulk ingestion for LoCoMo (10 shared conversations) and per-session streaming mode (ingest, evaluate, wipe) for 500-haystack LongMemEval_S out-of-distribution testing with zero downstream code changes. Crucially, to eliminate the 12.1% to 20.0% cross-session entity leakage documented in EverMemOS Table 10, Phase 3 E2E evaluation locks splits by conversation ID (2-conv Dev / 8-conv Eval or 5-fold CV across 1,540 LoCoMo pairs / 12.6k turns, tracking 12 duplicate flags), running 3 trials at seed 42 with Wilcoxon signed-rank significance tests." aria-label="workflow" data-export-role="voltage_split">
   <div class="voltage-split wide-right profile-content preset-creative-voltage-content">
     <div class="voltage-blue-panel halftone">
       <span class="pill">05 · Pipeline &amp; Portability (Click to Expand)</span>
       <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(23px,2.7vw,36px);">Five-Stage Pipeline &amp; <span class="neon">Leak-Free Splits</span></h2>
-      <p class="voltage-body reveal" style="color:rgba(255,255,255,0.94);"><strong>BaseDatasetAdapter</strong> separates corpora from Processes 1.0–5.0: <em>bulk</em> mode for LoCoMo and <em>streaming_windowed</em> (ingest → eval → wipe) for 500-haystack LongMemEval.</p>
+      <p class="voltage-body reveal" style="color:rgba(255,255,255,0.94);"><strong>BaseDatasetAdapter</strong> swaps benchmarks with zero core code changes: <em>bulk</em> mode for LoCoMo and <em>per-session wipe</em> for 500-haystack LongMemEval.</p>
       <div class="chart-box reveal" style="background:rgba(10,10,20,0.34);border-color:rgba(212,255,0,0.35);"><svg viewBox="0 0 380 108" role="img" aria-label="Leak-free conversation-locked LoCoMo and LongMemEval split bar" xmlns="http://www.w3.org/2000/svg">
-  <text x="0" y="13" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10" font-weight="700">LEAK-FREE CONV_ID-LOCKED SPLITS (ZERO ENTITY LEAK)</text>
+  <text x="0" y="13" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10" font-weight="700">CONVERSATION-LOCKED SPLITS (STOPS 12–20% LEAKAGE)</text>
   <rect x="0" y="22" width="76" height="24" rx="4" fill="#d4ff00"/>
   <text x="38" y="38" text-anchor="middle" fill="#0a0a14" font-family="'Space Mono', monospace" font-size="10" font-weight="700">2-CONV DEV</text>
   <rect x="80" y="22" width="300" height="24" rx="4" fill="rgba(17,17,34,0.68)" stroke="#ffffff" stroke-width="1"/>
   <text x="230" y="38" text-anchor="middle" fill="#ffffff" font-family="'Space Mono', monospace" font-size="10" font-weight="700">8-CONV UNSEEN EVAL (OR 5-FOLD CV)</text>
-  <text x="0" y="63" fill="rgba(255,255,255,0.92)" font-family="-apple-system, sans-serif" font-size="11.5">LoCoMo: 1,540 non-adv pairs (12.6k corpus) · 12 dup flags</text>
+  <text x="0" y="63" fill="rgba(255,255,255,0.92)" font-family="-apple-system, sans-serif" font-size="11.5">LoCoMo: 1,540 QA pairs (12.6k turns) · 12 duplicate flags</text>
   <rect x="0" y="74" width="380" height="24" rx="4" fill="rgba(17,17,34,0.55)" stroke="#d4ff00" stroke-width="1" stroke-dasharray="4 3"/>
-  <text x="190" y="90" text-anchor="middle" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10" font-weight="700">LONGMEMEVAL_S (~3.5K OOD) · STREAMING_WINDOWED</text>
+  <text x="190" y="90" text-anchor="middle" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="10" font-weight="700">LONGMEMEVAL_S (~3.5K UNSEEN) · PER-SESSION WIPE</text>
 </svg></div>
-      <div class="terminal-block reveal">Seed 42 · 3 runs · Wilcoxon · Qwen3.5 Router</div>
-      <div class="meta-foot reveal">Methodology: Positivist · Deductive · Mixed Methods (Saunders)</div>
+      <div class="terminal-block reveal">Seed 42 · 3 runs/query · Wilcoxon + 95% CIs</div>
       <div class="big-mark" aria-hidden="true">06</div>
     </div>
     <div class="voltage-dark-panel">
@@ -685,20 +722,20 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   </div>
   <span class="slide-num-label">06 / 08</span>
 </section>
-<section class="slide profile-slide halftone" id="slide-7" data-notes="[5:45 - 7:00 | Target: 1m 15s] In our Post-PPRS Phase 2B proof of concept on 154 non-adversarial LoCoMo dev queries on a Colab Tesla T4, naive three-way routing at 0.85 failed because Brier-regularized posteriors are smooth and Option C siphoned probability mass from Option A — causing 88.3% false deferrals and 0% temporal accuracy. Conditioning over physical stores {A, B} at c = 0.60 recovered temporal accuracy from 0% to 84.38%, reaching 83.12% overall (84.04% semantic, 78.57% multi-hop) with a 0.2651 Brier score and ~743–775 ms warm P95 (~707–714 ms mean; 32-token cuBLAS warmup cut Query 0 from 790.75 to 738.82 ms), with Q4_K_M (~5.50 GB) ready as our Tier 1 latency contingency. In Phase 3, we benchmark EM, Token F1, ROUGE-L, Brier, local 8B LLM-J, and Cat 5 refusal against flat-vector FAISS, monolithic Neo4j, uncalibrated c=0.85, and three ablations: Semantic-Only, Temporal-Only, and No Conditional Normalization." aria-label="evidence" data-export-role="voltage_neon">
+<section class="slide profile-slide halftone" id="slide-7" data-notes="[5:45 - 7:00 | Target: 1m 15s] In our Phase 2B proof of concept on the 2-conversation LoCoMo dev split (154 queries, Colab Tesla T4), naive three-way gating at c=0.85 triggered 88.3% false deferrals and 0.0% temporal accuracy because smooth Brier posteriors rarely exceed 90% and Option C siphons probability mass from Option A. Applying Bayesian Conditional Normalization over {A, B} at c=0.60 recovered temporal routing to 84.38%, reaching 83.12% overall (84.04% Semantic, 78.57% Multi-Hop, multi-class Brier 0.2651 on the standard [0, 2] scale where uniform guessing is 0.667). To be completely transparent: 83.12% is in-sample dev calibration; true generalization is tested on the unseen 8-conversation split in Phase 3. Retrieval-only Tier 1 warm latency hit ~743–775 ms P95 (~707–714 ms mean; 32-token cuBLAS warmup cut Query 0 from 790.75 ms to 738.82 ms), comfortably inside the 800 ms retrieval cap, with Q4_K_M (~5.50 GB VRAM) ready to reclaim ~150–250 ms if full E2E retrieval nears 800 ms. Phase 3 completes full E2E evaluation (H1–H4) using a local swapped Llama-3.1-8B-Instruct generator and judge across three baselines and three ablations." aria-label="evidence" data-export-role="voltage_neon">
   <div class="slide-content profile-content preset-creative-voltage-content">
-    <span class="pill reveal">06 · Post-PPRS Phase 2B PoC (154 LoCoMo Dev Queries · Colab T4)</span>
-    <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(25px,3.1vw,40px);">PoC Hits <span class="neon">83.12% Accuracy</span> in ~743 ms Tier 1 P95</h2>
+    <span class="pill reveal">06 · Phase 2B In-Sample Calibration (154 LoCoMo Dev Queries · Colab T4)</span>
+    <h2 class="voltage-title profile-fit-title reveal" style="font-size:clamp(25px,3.1vw,40px);">Calibration Fix Hits <span class="neon">83.12% Dev Routing</span> in ~743 ms</h2>
     <div class="cv-grid-4 reveal">
       <div class="voltage-callout">
-        <div class="voltage-mono">Overall Routing</div>
+        <div class="voltage-mono">Dev Routing Acc.</div>
         <div class="kpi-big voltage-glow">83.12%</div>
-        <div class="kpi-sub">Multi-class Brier: 0.2651</div>
+        <div class="kpi-sub">Brier: 0.2651 [0, 2] (random = 0.67)</div>
       </div>
       <div class="voltage-callout">
-        <div class="voltage-mono">Tier 1 Warm P95</div>
+        <div class="voltage-mono">Retrieval P95 (Tier 1)</div>
         <div class="kpi-big voltage-glow">~743<span style="font-size:16px;"> ms</span></div>
-        <div class="kpi-sub">Inside &lt;800 ms SLA (excl. LLM decode)</div>
+        <div class="kpi-sub">Under &lt;800 ms retrieval cap (excl. decode)</div>
       </div>
       <div class="voltage-callout">
         <div class="voltage-mono">Temporal Recovery</div>
@@ -708,13 +745,12 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
       <div class="voltage-callout">
         <div class="voltage-mono">Latency Guard</div>
         <div class="kpi-big voltage-glow">Q4_K_M</div>
-        <div class="kpi-sub">~5.50 GB fallback if E2E nears 800 ms</div>
+        <div class="kpi-sub">~5.50 GB fallback if retrieval nears 800 ms</div>
       </div>
     </div>
     <div class="cv-grid-2 reveal">
       <div class="chart-box"><svg viewBox="0 0 560 220" role="img" aria-label="Before and after Brier conditional normalization routing shift" xmlns="http://www.w3.org/2000/svg">
-  <text x="0" y="16" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">BRIER CALIBRATION FIX · WHY c = 0.85 FAILED &amp; c = 0.60 WON</text>
-  <!-- Legacy c=0.85 -->
+  <text x="0" y="16" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">CALIBRATION POST-MORTEM · WHY c = 0.85 FAILED &amp; c = 0.60 WON</text>
   <text x="0" y="44" fill="#ff5c77" font-family="'Space Mono', monospace" font-size="11" font-weight="700">BEFORE · LEGACY 3-WAY CUTOFF (c = 0.85)</text>
   <text x="0" y="64" fill="rgba(255,255,255,0.82)" font-family="-apple-system, sans-serif" font-size="12">False Deferrals</text>
   <rect x="122" y="51" width="340" height="18" rx="4" fill="#ff5c77"/>
@@ -723,7 +759,6 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   <rect x="122" y="75" width="8" height="18" rx="3" fill="#ff5c77" opacity="0.45"/>
   <text x="138" y="89" fill="#ff5c77" font-family="'Space Mono', monospace" font-size="12" font-weight="700">0.0% (Option C siphoned A)</text>
 
-  <!-- Calibrated c=0.60 -->
   <text x="0" y="124" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">AFTER · BAYESIAN CONDITIONAL NORM. OVER {A, B} (c = 0.60)</text>
   <text x="0" y="146" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12">Temporal Acc.</text>
   <rect x="122" y="133" width="325" height="18" rx="4" fill="#d4ff00"/>
@@ -731,11 +766,11 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   <text x="0" y="172" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="12">Overall Acc.</text>
   <rect x="122" y="159" width="320" height="18" rx="4" fill="#4da3ff"/>
   <text x="450" y="173" fill="#ffffff" font-family="'Space Mono', monospace" font-size="12" font-weight="700">83.12%</text>
-  <text x="0" y="206" fill="rgba(255,255,255,0.78)" font-family="-apple-system, sans-serif" font-size="12">Smooth Brier posteriors rarely hit 90%; conditioning out C over {A, B} fixed routing.</text>
+  <text x="0" y="206" fill="rgba(255,255,255,0.78)" font-family="-apple-system, sans-serif" font-size="12">In-sample 2-conv dev calibration; unseen 8-conv split in Phase 3 tests generalization.</text>
 </svg></div>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <div class="chart-box"><svg viewBox="0 0 560 156" role="img" aria-label="Per-category Phase 2B routing accuracy bars" xmlns="http://www.w3.org/2000/svg">
-  <text x="0" y="16" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">DISAGGREGATED ROUTING ACCURACY (154 LOCOMO DEV · T4)</text>
+  <text x="0" y="16" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="11" font-weight="700">IN-SAMPLE ROUTING BY CATEGORY (154 DEV QUERIES · T4)</text>
   <text x="0" y="48" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Temporal (Opt A)</text>
   <rect x="145" y="34" width="325" height="20" rx="4" fill="#d4ff00"/>
   <text x="478" y="49" fill="#d4ff00" font-family="'Space Mono', monospace" font-size="12.5" font-weight="700">84.38%</text>
@@ -748,23 +783,23 @@ body.presenting.presenting-black::after { content: ''; position: fixed; inset: 0
   <rect x="145" y="106" width="302" height="20" rx="4" fill="#7dd3fc"/>
   <text x="455" y="121" fill="#ffffff" font-family="'Space Mono', monospace" font-size="12.5" font-weight="700">78.57%</text>
 
-  <text x="0" y="149" fill="rgba(255,255,255,0.72)" font-family="'Space Mono', monospace" font-size="10.5">Brier: 0.2651 · Warm Mean: ~707–714 ms · Q0 Warmup: 790.75 → 738.82 ms</text>
+  <text x="0" y="149" fill="rgba(255,255,255,0.72)" font-family="'Space Mono', monospace" font-size="10.5">Brier [0,2]: 0.2651 · Warm Mean: ~707–714 ms · Warmup: 790.75 → 738.82 ms</text>
 </svg></div>
         <div class="how-card">
-          <div class="voltage-mono">Phase 3 E2E Evaluation (H1–H4 · Local 8B Swap)</div>
-          <p class="card-copy"><strong>3 Baselines:</strong> Flat FAISS, Monolithic Neo4j, Uncalibrated c=0.85 · <strong>3 Ablations:</strong> Semantic-Only, Temporal-Only, No Cond. Norm. · <strong>Metrics:</strong> EM, F1, ROUGE-L, Brier, local 8B LLM-J &amp; Cat 5 Refusal.</p>
+          <div class="voltage-mono">Phase 3 Unseen E2E Evaluation (Local 8B Swap)</div>
+          <p class="card-copy"><strong>3 Baselines:</strong> Flat FAISS, Monolithic Neo4j, Uncalibrated c=0.85 · <strong>3 Ablations:</strong> Semantic-Only, Temporal-Only, No Cond. Norm. · <strong>Metrics:</strong> EM, F1, ROUGE-L, Brier [0,2], local 8B LLM-Judge &amp; Adversarial Refusal F1.</p>
         </div>
       </div>
     </div>
   </div>
   <span class="slide-num-label">07 / 08</span>
 </section>
-<section class="slide profile-slide cv-blue-bg halftone" id="slide-8" data-notes="[7:00 - 7:15 | Target: 15s] Thank you for your time and attention. TriadMem delivers fast single-pass routing, isolated Neo4j and FAISS stores, and single-copy D1 provenance under 800 milliseconds on a single T4 GPU. I am happy to take any questions." aria-label="closing" data-export-role="voltage_cta">
+<section class="slide profile-slide cv-blue-bg halftone" id="slide-8" data-notes="[7:00 - 7:15 | Target: 15s] Thank you for your time and attention. TriadMem combines single-prefill logit routing, isolated Neo4j and FAISS stores, and single-copy SQLite provenance to keep retrieval under 800 milliseconds on a single 15 GB T4 GPU. I am happy to take any questions." aria-label="closing" data-export-role="voltage_cta">
   <div class="deco-bg" aria-hidden="true">Q&amp;A</div>
   <div class="slide-content profile-content preset-creative-voltage-content" style="max-width:1160px;margin:0 auto;">
     <h2 class="cover-title profile-fit-title reveal">THANK <span class="neon">YOU</span></h2>
     <div class="cover-accent reveal">Questions Welcome</div>
-    <p class="cover-sub reveal">Fast single-pass routing + isolated Neo4j &amp; FAISS stores + single-copy D1 provenance — under 800 ms Tier 1 on a single T4 GPU.</p>
+    <p class="cover-sub reveal">Single-prefill logit routing + isolated Neo4j &amp; FAISS stores + single-copy SQLite provenance — under 800 ms retrieval on a single 15 GB T4 GPU.</p>
     <p class="meta-foot reveal" style="margin-top:8px;">Sethum Methsanda Kandamulla (w2052270 / 20221947) · Supervisor: Mr. Sarith Wijesundera · Local 127.0.0.1 Text-Only Prototype</p>
   </div>
   <span class="slide-num-label">08 / 08</span>
