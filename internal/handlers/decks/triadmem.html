@@ -884,6 +884,10 @@ class SlidePresentation {
               || e.target.getAttribute('contenteditable')) return;
             if (e.target.closest && e.target.closest('#notes-panel')) return;
 
+            // Skip slide navigation while the diagram lightbox is open
+            const lbEl = document.getElementById('diagram-lightbox');
+            if (lbEl && lbEl.classList.contains('open')) return;
+
             let dx = e.deltaX, dy = e.deltaY;
             if (e.deltaMode === WheelEvent.DOM_DELTA_LINE) { dx *= 20; dy *= 20; }
             if (e.deltaMode === WheelEvent.DOM_DELTA_PAGE) { dx *= window.innerHeight; dy *= window.innerHeight; }
@@ -1271,6 +1275,7 @@ new PresentMode(new SlidePresentation());
 
   stage.addEventListener('wheel', (e) => {
     e.preventDefault();
+    e.stopPropagation();
     const delta = e.deltaY < 0 ? 0.15 : -0.15;
     scale = Math.min(4, Math.max(0.75, +(scale + delta).toFixed(2)));
     if (scale <= 1) { tx = 0; ty = 0; }
